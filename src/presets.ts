@@ -883,6 +883,21 @@ export function UpdatePresets(self: ModuleInstance): void {
 		}
 	}
 
+	// The intersession screen as a button of its own: it is the layout an
+	// operator reaches for between two things, and it has no preset index.
+	createActionPreset(
+		'layout_intermission',
+		layoutCategory,
+		'Apply the intersession layout',
+		'INTER\nSESSION',
+		combineRgb(120, 53, 15),
+		combineRgb(255, 255, 255),
+		'layout_intermission_apply',
+		{ progressBar: 'false' },
+		[],
+		'14',
+	)
+
 	for (const element of [
 		{ id: 'timer', short: 'TIMER' },
 		{ id: 'progressBar', short: 'BAR' },

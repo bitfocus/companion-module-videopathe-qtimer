@@ -105,8 +105,8 @@ export const OPERATOR_VIEW_CHOICES = [
 ] as const
 
 /**
- * UI languages. QTimer 2026.9 accepts `fr` and `en`; the rest are the languages planned
- * for 2026.10 and are exposed now so buttons built today keep working on that release.
+ * UI languages. QTimer 2026.10 accepts all of these; releases up to 2026.9 only
+ * accept `fr` and `en` and reject the others with HTTP 400.
  */
 export const LANGUAGE_CHOICES = [
 	{ id: 'fr', label: 'Français (FR)' },

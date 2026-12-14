@@ -95,6 +95,15 @@ running timer/chrono stays shared with the main screen.
 - `Layout: Apply preset to an output` assigns one of the 12 layout presets to `main`,
   `extended2` (second screen) or `network` (NDI / OMT). For `main` the preset is applied live;
   for the other two it is stored as the output's layout override, like the _Layouts per output_ popup.
+- `Layout: Apply the intersession screen` puts the main screen into the intersession look —
+  progress bar hidden, grey countdown in the middle, message above it, clock at the bottom —
+  without running a playlist. It touches the layout only: the timer and the message keep
+  whatever they hold, so a countdown pushed from elsewhere (QPlayer's QTimer link, a trigger,
+  another button) stays exactly as it is.
+- `Layout: Set the current display aside` and `Layout: Give back the display set aside` form a
+  pair: the first remembers the display exactly as it is, the second puts it back unchanged —
+  including the elements the operator had hidden, and therefore the mode. Typical use: set aside,
+  apply the intersession screen, and give the display back when the break is over.
 
 Matching feedbacks: `Second screen mirrors the main screen`, `Second screen mode matches`
 (with an _only when independent_ option so a button lights up only when the second screen

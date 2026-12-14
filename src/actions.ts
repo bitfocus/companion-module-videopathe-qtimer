@@ -390,6 +390,49 @@ export function UpdateActions(self: ModuleInstance): void {
 					followMain: resolveToggleState(event.options.state, isScreen2FollowingMain(self.runtimeState.qtimer)),
 				}),
 		},
+		layout_intermission_apply: {
+			name: 'Layout: Apply the intersession screen',
+			description:
+				'Applies the intersession look (progress bar hidden, grey countdown, message above it, clock at the bottom) without running a playlist. The timer and the message are left untouched, so a countdown pushed from elsewhere — QPlayer, a trigger, another button — keeps its own value.',
+			options: [
+				{
+					id: 'progressBar',
+					type: 'dropdown',
+					label: 'Progress bar',
+					default: 'false',
+					choices: [
+						{ id: 'false', label: 'Hidden (intersession)' },
+						{ id: 'true', label: 'Visible' },
+					],
+				},
+			],
+			callback: async (event) =>
+				self.postCommand('/api/layout/intermission', {
+					progressBar: String(event.options.progressBar) === 'true',
+				}),
+		},
+		layout_snapshot_save: {
+			name: 'Layout: Set the current display aside',
+			description:
+				'Remembers the display exactly as it is — positions, colours, visibilities, elements hidden by the operator — so that "Layout: Give back the display set aside" can restore it unchanged. The first snapshot is kept until it is restored, unless Overwrite is on.',
+			options: [
+				{
+					id: 'overwrite',
+					type: 'checkbox',
+					label: 'Overwrite an existing snapshot',
+					default: false,
+				},
+			],
+			callback: async (event) =>
+				self.postCommand('/api/layout/snapshot', { overwrite: event.options.overwrite === true }),
+		},
+		layout_snapshot_restore: {
+			name: 'Layout: Give back the display set aside',
+			description:
+				'Restores the display saved by "Set the current display aside", unchanged — the mode comes back with it — then forgets the snapshot.',
+			options: [],
+			callback: async () => self.postCommand('/api/layout/restore', {}),
+		},
 		layout_preset_apply: {
 			name: 'Layout: Apply preset to an output',
 			options: [
