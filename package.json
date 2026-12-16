@@ -1,6 +1,6 @@
 {
 	"name": "companion-module-videopathe-qtimer",
-	"version": "1.1.3",
+	"version": "1.2.0",
 	"description": "Bitfocus Companion module for QTimer",
 	"main": "dist/main.js",
 	"type": "module",

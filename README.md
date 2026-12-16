@@ -353,6 +353,13 @@ buttons, `SCR2 MIRROR`, a layout preset, `MESSAGE SHOW`, `AUDIO`, and the NDI / 
 
 ## Changelog
 
+### 1.2.0
+
+- Submit the feedback additions as a minor release, including output background
+  colour, mode fade, UI language and preset message language.
+- Include the intersession layout and display set-aside actions.
+- Keep the Yarn lockfile in sync with the declared `ws` dependency.
+
 ### 1.1.1
 
 - Polling reworked after the Companion review: `/api/status` is requested first and alone, and nothing else
